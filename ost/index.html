@@ -44,8 +44,12 @@
 
       <section class="player-stage" id="playerStage" aria-label="Audio Player">
         <div class="disc-wrap" aria-hidden="true">
-          <div class="vinyl-disc">
-            <img src="../assets/cover-1816.png" alt="1816 Companion Score vinyl cover" width="512" height="512">
+          <div class="vinyl-disc"></div>
+          <div class="vinyl-label">
+            <svg class="vinyl-eclipse" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="14" fill="#c99e5b"/>
+              <circle cx="27.5" cy="22.5" r="12.5" fill="#0e0d0c"/>
+            </svg>
           </div>
           <span class="disc-spindle"></span>
         </div>
@@ -124,7 +128,7 @@
     </div>
   </footer>
 
-  <aside class="mini-bar" id="miniBar" aria-label="Mini player">
+  <aside class="mini-bar" id="miniBar" aria-label="Mini player" aria-hidden="true" inert>
     <div class="mini-inner">
       <button type="button" class="mini-jump" id="miniJump">
         <span class="mini-num" id="miniNum">01</span>

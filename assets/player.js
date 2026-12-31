@@ -319,7 +319,7 @@
         if (p && typeof p.catch === "function") {
           p.catch(() => {
             syncPlayButtons(false);
-            setStatus("", false);
+            if (!hasError) setStatus("", false);
           });
         }
       } else {
@@ -476,29 +476,43 @@
           navigator.mediaSession.setActionHandler(name, fn);
         } catch (_) {}
       };
-      safeAction("play", () => audio.play());
+      safeAction("play", () => {
+        const p = audio.play();
+        if (p && typeof p.catch === "function") p.catch(() => syncPlayButtons(false));
+      });
       safeAction("pause", () => audio.pause());
-      safeAction("previoustrack", () => loadTrack(pickNextIndex(-1), true, true));
+      safeAction("previoustrack", () => {
+        if (audio.currentTime > 4) {
+          audio.currentTime = 0;
+          updatePositionState();
+        } else {
+          loadTrack(pickNextIndex(-1), true, true);
+        }
+      });
       safeAction("nexttrack", () => loadTrack(pickNextIndex(1), true, true));
       safeAction("seekbackward", (d) => {
-        audio.currentTime = Math.max(0, audio.currentTime - (d.seekOffset || 10));
+        const offset = d && typeof d.seekOffset === "number" && Number.isFinite(d.seekOffset) ? d.seekOffset : 10;
+        audio.currentTime = Math.max(0, audio.currentTime - offset);
         updatePositionState();
       });
       safeAction("seekforward", (d) => {
-        const dur = Number.isFinite(audio.duration) ? audio.duration : audio.currentTime + 10;
-        audio.currentTime = Math.min(dur, audio.currentTime + (d.seekOffset || 10));
+        const offset = d && typeof d.seekOffset === "number" && Number.isFinite(d.seekOffset) ? d.seekOffset : 10;
+        const dur = Number.isFinite(audio.duration) ? audio.duration : audio.currentTime + offset;
+        audio.currentTime = Math.min(dur, audio.currentTime + offset);
         updatePositionState();
       });
       safeAction("seekto", (d) => {
-        if (typeof d.seekTime === "number" && Number.isFinite(d.seekTime)) {
-          audio.currentTime = d.seekTime;
+        if (d && typeof d.seekTime === "number" && Number.isFinite(d.seekTime)) {
+          const maxDur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : d.seekTime;
+          audio.currentTime = Math.max(0, Math.min(maxDur, d.seekTime));
           updatePositionState();
         }
       });
     }
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts (ignore modified browser shortcuts like Ctrl+N / Cmd+P)
     document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.code === "Space" && tag !== "BUTTON" && tag !== "A") {
@@ -526,11 +540,18 @@
     });
 
     // Sticky mini-bar visibility when stage scrolls offscreen
+    function setMiniVisible(visible) {
+      miniBar.classList.toggle("is-visible", visible);
+      miniBar.setAttribute("aria-hidden", visible ? "false" : "true");
+      if ("inert" in miniBar) miniBar.inert = !visible;
+    }
+    setMiniVisible(false);
+
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            miniBar.classList.toggle("is-visible", !entry.isIntersecting);
+            setMiniVisible(!entry.isIntersecting);
           });
         },
         { threshold: 0.1 }
