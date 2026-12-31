@@ -1,0 +1,9 @@
+# Local & tooling
+.compaction_guard/
+scripts/
+tests/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.bak*

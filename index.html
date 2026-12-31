@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0d0c">
+  <title>E. M. Holloway — The Sin-Eater of the Sunless Year</title>
+  <meta name="description" content="Official page of E. M. Holloway, author of The Sin-Eater of the Sunless Year (1816). Listen to the twenty-movement original companion score.">
+  <meta property="og:title" content="E. M. Holloway — The Sin-Eater of the Sunless Year">
+  <meta property="og:description" content="Original twenty-movement companion score for the forthcoming 1816 gothic novel.">
+  <meta property="og:image" content="https://emholloway.com/assets/cover-1816.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./">
+        <svg class="wordmark-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" stroke="#c99e5b" stroke-width="1.2" stroke-opacity="0.72"/>
+          <circle cx="16" cy="16" r="7.6" fill="#c99e5b"/>
+          <circle cx="18" cy="15.2" r="6.8" fill="#0e0d0c"/>
+        </svg>
+        <span>E. M. Holloway</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a class="nav-link" href="./ost/" data-i18n="navOst">Score</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="crest-wrap" aria-hidden="true">
+          <svg class="crest-svg" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="54" stroke="#c99e5b" stroke-width="0.9" stroke-opacity="0.38"/>
+            <circle cx="60" cy="60" r="46" stroke="#ebe4d6" stroke-width="0.7" stroke-opacity="0.2" stroke-dasharray="2 4"/>
+            <circle cx="60" cy="60" r="30" fill="#94342e" fill-opacity="0.24" stroke="#c99e5b" stroke-width="1"/>
+            <circle cx="60" cy="60" r="22" fill="#c99e5b"/>
+            <circle cx="65.5" cy="57.5" r="19.5" fill="#0e0d0c"/>
+            <path d="M60 12v8M60 100v8M12 60h8M100 60h8" stroke="#c99e5b" stroke-width="1.2" stroke-opacity="0.7"/>
+          </svg>
+        </div>
+
+        <p class="eyebrow" data-i18n="eyebrow">1816 · The Year Without a Summer</p>
+        <h1 class="hero-title" id="heroTitle" data-i18n="heroTitle">The Sin-Eater of the Sunless Year</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          A forthcoming gothic novel set in a frost-locked London of tallow lamps, salt ledgers, and ash falling in June. Listen to the original twenty-movement companion score below.
+        </p>
+
+        <div class="hero-rule" aria-hidden="true"></div>
+
+        <div class="hero-cta-row">
+          <a class="btn-primary" href="./ost/">
+            <span data-i18n="heroCta">Listen to the Companion Score</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="featured-section" aria-labelledby="featuredHeading">
+        <div class="section-heading-row">
+          <h2 class="section-heading" id="featuredHeading" data-i18n="featuredHeading">Selected Movements</h2>
+          <a class="section-link" href="./ost/" data-i18n="featuredMore">All 20 tracks →</a>
+        </div>
+        <ul class="featured-list" id="featuredList" role="list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span data-i18n="footerLine">© 2026 E. M. Holloway · emholloway.com</span>
+      <span data-i18n="footerNote">Original Companion Edition</span>
+    </div>
+  </footer>
+
+  <script src="./assets/tracks.js"></script>
+  <script src="./assets/i18n.js"></script>
+  <script>
+    (function () {
+      const listEl = document.getElementById("featuredList");
+      const featured = (window.EMH_TRACKS || []).filter((t) => t.featured);
+
+      function renderFeatured() {
+        const lang = window.EMH_I18N.getLang();
+        listEl.innerHTML = "";
+        featured.forEach((tr) => {
+          const li = document.createElement("li");
+          li.className = "featured-item";
+          const a = document.createElement("a");
+          a.className = "featured-row";
+          a.href = `./ost/#${tr.id}`;
+          a.innerHTML = `
+            <span class="featured-num">${tr.num}</span>
+            <span class="featured-info">
+              <span class="featured-title" style="display:block"></span>
+              <span class="featured-sub" style="display:block"></span>
+            </span>
+            <span class="featured-dur">${window.EMH_I18N.formatDuration(tr.durationSec)}</span>
+            <span class="featured-play" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+            </span>
+          `;
+          a.querySelector(".featured-title").textContent = tr.title[lang];
+          a.querySelector(".featured-sub").textContent = tr.subtitle[lang];
+          li.appendChild(a);
+          listEl.appendChild(li);
+        });
+      }
+
+      window.addEventListener("emh:langchange", renderFeatured);
+      window.addEventListener("DOMContentLoaded", () => {
+        window.EMH_I18N.init();
+        renderFeatured();
+      });
+    })();
+  </script>
+</body>
+</html>
